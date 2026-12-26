@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en" data-resolved-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Brave AuraOS — Quiet Liquid Glass for Brave Desktop</title>
+    <meta
+      name="description"
+      content="Zero-dependency macOS HIG, iOS Liquid Glass, and HarmonyOS workspace suite for Brave Desktop on Windows 11 with 100% native Tab Groups preservation."
+    />
+    <meta property="og:title" content="Brave AuraOS v3.3.0" />
+    <meta
+      property="og:description"
+      content="Native Chromium themes, MV3 New Tab workstation, toggleable Side Panel, and Shadow-DOM Spotlight — keeping all 9 Brave Tab Group colors intact."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://brave-aura-os.vercel.app/assets/newtab-dark.png" />
+    <meta property="og:url" content="https://brave-aura-os.vercel.app/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="assets/icon-48.png" />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <canvas class="bg-canvas" id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="bg-noise" aria-hidden="true"></div>
+
+    <header class="nav-shell">
+      <nav class="nav-capsule glass-surface" aria-label="Primary navigation">
+        <a class="brand-link" href="#top">
+          <img class="brand-icon" src="assets/icon-48.png" width="28" height="28" alt="" />
+          <span class="brand-name">Brave AuraOS</span>
+          <span class="version-pill">v3.3.0</span>
+        </a>
+
+        <div class="nav-links">
+          <a class="nav-link" href="#preview">Preview</a>
+          <a class="nav-link" href="#groups">Tab Groups</a>
+          <a class="nav-link" href="#architecture">Layers</a>
+          <a class="nav-link" href="#install">Install</a>
+        </div>
+
+        <div class="nav-actions">
+          <div class="segmented" id="theme-segmented" role="group" aria-label="Color theme">
+            <span class="segmented-thumb" id="theme-thumb" aria-hidden="true"></span>
+            <button class="segmented-btn" type="button" data-theme="system" aria-pressed="false">Auto</button>
+            <button class="segmented-btn" type="button" data-theme="dark" aria-pressed="true">Dark</button>
+            <button class="segmented-btn" type="button" data-theme="light" aria-pressed="false">Light</button>
+          </div>
+          <a
+            class="btn btn-primary btn-sm nav-cta"
+            href="https://github.com/smukulsaini369090-hub/brave-aura-os"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero -->
+      <section class="hero container" id="top" aria-labelledby="hero-title">
+        <div class="hero-badge glass-subtle">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>v3.3.0 · Windows 11 + Brave · MIT License</span>
+        </div>
+
+        <h1 class="hero-title" id="hero-title">Quiet Liquid Glass for Brave.</h1>
+
+        <p class="hero-subtitle">
+          A four-layer macOS HIG and HarmonyOS workspace suite that keeps 100% of Brave's native
+          Tab Groups intact. Offline-first, zero build dependencies, and auto-fitted to every
+          laptop height.
+        </p>
+
+        <div class="hero-cta-row">
+          <a
+            class="btn btn-primary"
+            href="https://github.com/smukulsaini369090-hub/brave-aura-os/releases/tag/v3.3.0"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg class="icon icon-16" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+            </svg>
+            <span>Download v3.3.0</span>
+          </a>
+          <a class="btn btn-secondary" href="#install">
+            <span>Install in 60s</span>
+            <svg class="icon icon-16" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14m-6-6 6 6-6 6" />
+            </svg>
+          </a>
+        </div>
+
+        <ul class="metrics-strip" aria-label="Technical highlights">
+          <li class="metric-chip glass-subtle"><strong>0</strong> external CDNs</li>
+          <li class="metric-chip glass-subtle"><strong>9</strong> native group colors</li>
+          <li class="metric-chip glass-subtle"><strong>100dvh</strong> zero-scroll fit</li>
+          <li class="metric-chip glass-subtle"><strong>Strict</strong> MV3 CSP</li>
+        </ul>
+      </section>
+
+      <!-- Interactive Stage -->
+      <section class="section container" id="preview" aria-labelledby="preview-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Live Capture</p>
+            <h2 class="section-title" id="preview-title">Inspect every surface</h2>
+          </div>
+
+          <div class="preview-tabs" id="preview-tabs" role="tablist" aria-label="Screenshot views">
+            <button
+              class="preview-tab"
+              type="button"
+              role="tab"
+              id="tab-dark"
+              aria-selected="true"
+              aria-controls="stage-panel"
+              data-view="dark"
+            >
+              Obsidian Dark
+            </button>
+            <button
+              class="preview-tab"
+              type="button"
+              role="tab"
+              id="tab-light"
+              aria-selected="false"
+              aria-controls="stage-panel"
+              data-view="light"
+            >
+              Porcelain Light
+            </button>
+            <button
+              class="preview-tab"
+              type="button"
+              role="tab"
+              id="tab-sidepanel"
+              aria-selected="false"
+              aria-controls="stage-panel"
+              data-view="sidepanel"
+            >
+              Side Panel
+            </button>
+          </div>
+        </div>
+
+        <div class="stage-frame glass-surface glass-spotlight" id="stage-panel" role="tabpanel" aria-labelledby="tab-dark">
+          <div class="window-chrome" aria-hidden="true">
+            <span class="traffic-dots">
+              <span class="t-dot"></span>
+              <span class="t-dot"></span>
+              <span class="t-dot"></span>
+            </span>
+            <span class="chrome-label" id="stage-url">brave://newtab · 1536×696 · Utilities ON</span>
+            <span class="chrome-spacer"></span>
+          </div>
+
+          <div class="stage-media" id="stage-media">
+            <img
+              id="stage-img"
+              src="assets/newtab-dark.png"
+              width="1536"
+              height="696"
+              alt="Brave AuraOS Obsidian Dark New Tab showing 4 Tab Groups in one row, compact Utilities strip, and Floating Dock"
+            />
+          </div>
+
+          <p class="stage-caption" id="stage-caption">
+            Obsidian Dark (1536×696, 1080p at 125% Windows scaling) — 4 Tab Groups in one row,
+            inline Focus Timer, 2×2 Telemetry, and Dock visible with zero page scroll. Headless
+            preview uses fallback globes; live Brave loads cached full-color favicons.
+          </p>
+        </div>
+      </section>
+
+      <!-- Interactive Tab Groups Playground -->
+      <section class="section container" id="groups" aria-labelledby="groups-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Tab Groups Protection Lock</p>
+            <h2 class="section-title" id="groups-title">Try the 9 calibrated OKLCH group colors</h2>
+          </div>
+        </div>
+
+        <div class="playground-grid">
+          <div class="glass-surface glass-spotlight playground-card" id="demo-group-card" data-group-color="blue">
+            <div class="pg-header">
+              <span class="pg-dot" aria-hidden="true"></span>
+              <button
+                type="button"
+                class="pg-title-btn"
+                id="demo-group-title"
+                title="Click to rename group"
+              >
+                Architecture
+              </button>
+              <input
+                type="text"
+                class="pg-rename-input"
+                id="demo-group-input"
+                maxlength="32"
+                aria-label="Rename sample Tab Group"
+                hidden
+              />
+              <span class="pg-count" id="demo-group-count">3</span>
+              <button type="button" class="btn btn-ghost btn-icon" id="demo-add-tab" aria-label="Add sample tab to group">
+                <svg class="icon icon-16" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="btn btn-ghost btn-icon"
+                id="demo-collapse-btn"
+                aria-expanded="true"
+                aria-label="Collapse sample Tab Group"
+              >
+                <svg class="icon icon-16 pg-chevron" id="demo-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="swatch-row" role="group" aria-label="Select Chromium Tab Group color">
+              <button type="button" class="swatch" data-color="grey" aria-label="Grey" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-color="blue" aria-label="Blue" aria-pressed="true"></button>
+              <button type="button" class="swatch" data-color="red" aria-label="Red" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-color="yellow" aria-label="Yellow" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-color="green" aria-label="Green" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-color="pink" aria-label="Pink" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-color="purple" aria-label="Purple" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-color="cyan" aria-label="Cyan" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-color="orange" aria-label="Orange" aria-pressed="false"></button>
+            </div>
+
+            <ul class="pg-tab-list" id="demo-tab-list">
+              <li class="pg-tab-row">
+                <svg class="icon icon-16" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18" />
+                </svg>
+                <span>Apple Human Interface Guidelines</span>
+              </li>
+              <li class="pg-tab-row">
+                <svg class="icon icon-16" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18" />
+                </svg>
+                <span>MDN oklch() Color Space</span>
+              </li>
+              <li class="pg-tab-row">
+                <svg class="icon icon-16" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18" />
+                </svg>
+                <span>Chrome MV3 tabGroups API</span>
+              </li>
+            </ul>
+
+            <p class="pg-hint" id="demo-status" aria-live="polite">
+              Click the group title to rename (Enter saves, Escape cancels).
+            </p>
+          </div>
+
+          <div class="playground-notes">
+            <article class="note-item">
+              <h3 class="note-title">Real-time MV3 sync</h3>
+              <p class="note-body">
+                Subscribes directly to <code>chrome.tabGroups</code> and <code>chrome.tabs</code>
+                events. Changes made in Brave's native tab strip reflect on New Tab and Side Panel
+                immediately.
+              </p>
+            </article>
+            <article class="note-item">
+              <h3 class="note-title">True toggle Side Panel</h3>
+              <p class="note-body">
+                Dock, Topbar, and <code>Alt+S</code> open and close cleanly through a named
+                <code>aura-sidepanel</code> port, <code>getContexts()</code>, and
+                <code>window.close()</code>, with live active indicator dots.
+              </p>
+            </article>
+            <article class="note-item">
+              <h3 class="note-title">Zero theme clashes</h3>
+              <p class="note-body">
+                All 9 Chromium colors map to <code>12%</code> fill, <code>28%</code> border, and
+                contrast-checked ink tokens separately for Obsidian Dark and Porcelain Light.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4-Layer Architecture -->
+      <section class="section container" id="architecture" aria-labelledby="arch-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Four-Layer Suite</p>
+            <h2 class="section-title" id="arch-title">Built without browser hacks</h2>
+          </div>
+        </div>
+
+        <div class="bento-arch">
+          <article class="glass-surface glass-spotlight arch-card arch-lead">
+            <div class="arch-meta">
+              <span class="layer-tag">Layer 3 · Flagship</span>
+              <span class="mono-dim">03-aura-extension/</span>
+            </div>
+            <h3>AuraOS MV3 Extension (v3.3.0)</h3>
+            <p>
+              Vanilla ES modules with zero runtime dependencies. Includes the <code>100dvh</code>
+              auto-fit New Tab workstation, procedural atmospheric wallpapers, cosine-magnified
+              Floating Dock, Shadow-DOM cross-page Spotlight, persistent drag-to-group Side Panel,
+              and live <code>chrome.storage.onChanged</code> sync across open windows.
+            </p>
+            <ul class="chip-list">
+              <li><code>script-src 'self'</code></li>
+              <li>Zero <code>innerHTML</code></li>
+              <li>Zero <code>eval()</code></li>
+              <li>Zero <code>fetch()</code></li>
+              <li>Local <code>_favicon/</code></li>
+            </ul>
+          </article>
+
+          <article class="glass-surface glass-spotlight arch-card">
+            <div class="arch-meta">
+              <span class="layer-tag">Layer 1 · Native Config</span>
+              <span class="mono-dim">01-brave-native-config/</span>
+            </div>
+            <h3>Two verified layout recipes</h3>
+            <div class="mode-switch" role="group" aria-label="Brave layout mode">
+              <button type="button" class="mode-btn" data-mode="a" aria-pressed="true">Mode A · Horizontal</button>
+              <button type="button" class="mode-btn" data-mode="b" aria-pressed="false">Mode B · Vertical</button>
+            </div>
+            <p class="mode-detail" id="mode-detail">
+              Horizontal tabs with Bookmarks Bar on New Tab only, plus
+              <code>#windows11-mica-titlebar</code> and
+              <code>#brave-web-view-rounded-corners</code> enabled cleanly on Windows 11.
+            </p>
+          </article>
+
+          <article class="glass-surface glass-spotlight arch-card">
+            <div class="arch-meta">
+              <span class="layer-tag">Layer 2 · Unpacked Themes</span>
+              <span class="mono-dim">02-brave-themes/</span>
+            </div>
+            <h3>Matched frame &amp; toolbar parity</h3>
+            <p>
+              Two native Chromium theme extensions align the top frame, active tab, omnibox,
+              bookmarks bar, and status bubble with AuraOS New Tab.
+            </p>
+            <div class="theme-pair">
+              <span class="theme-pill is-dark">aura-obsidian-dark</span>
+              <span class="theme-pill is-light">aura-porcelain-light</span>
+            </div>
+          </article>
+
+          <article class="glass-surface glass-spotlight arch-card arch-footer-strip">
+            <div class="arch-footer-left">
+              <div class="arch-meta">
+                <span class="layer-tag">Layer 4 · Optional</span>
+                <span class="mono-dim">04-windows11-companion/</span>
+              </div>
+              <h3>OS-level motion &amp; chrome guide</h3>
+            </div>
+            <p>
+              Independent companion notes for matching Windows 11 rounded corners and window motion
+              around Brave. Safe to skip — Brave AuraOS works standalone without background hooks.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Display Auto-Fit Verification Matrix -->
+      <section class="section container" aria-labelledby="fit-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Measured Viewport Matrix</p>
+            <h2 class="section-title" id="fit-title">Zero page scroll across laptop heights</h2>
+          </div>
+        </div>
+
+        <div class="glass-surface table-card">
+          <div class="table-scroll">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th scope="col">Profile</th>
+                  <th scope="col">Viewport</th>
+                  <th scope="col">Utilities</th>
+                  <th scope="col">Tab Groups</th>
+                  <th scope="col">Page Overflow</th>
+                  <th scope="col">Dock State</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Compact Laptop (150% DPI)</td>
+                  <td class="num">1254×527</td>
+                  <td>Off</td>
+                  <td class="num">0–4 (1 row)</td>
+                  <td><span class="pass-pill">None</span></td>
+                  <td>Visible</td>
+                </tr>
+                <tr>
+                  <td>Classic 1366×768 Laptop</td>
+                  <td class="num">1340×537</td>
+                  <td>Off</td>
+                  <td class="num">0 (empty)</td>
+                  <td><span class="pass-pill">None</span></td>
+                  <td>Visible</td>
+                </tr>
+                <tr>
+                  <td>1080p Laptop (125% DPI)</td>
+                  <td class="num">1536×696</td>
+                  <td>On</td>
+                  <td class="num">0–4 (1 row)</td>
+                  <td><span class="pass-pill">None</span></td>
+                  <td>Visible</td>
+                </tr>
+                <tr>
+                  <td>1080p Laptop Stress Test</td>
+                  <td class="num">1536×696</td>
+                  <td>On</td>
+                  <td class="num">8 (grid scrolls)</td>
+                  <td><span class="pass-pill">None</span></td>
+                  <td>Visible</td>
+                </tr>
+                <tr>
+                  <td>Desktop Reference</td>
+                  <td class="num">1414×807</td>
+                  <td>On</td>
+                  <td class="num">4 (1 row)</td>
+                  <td><span class="pass-pill">None</span></td>
+                  <td>Visible</td>
+                </tr>
+                <tr>
+                  <td>Wide Desktop</td>
+                  <td class="num">1894×827</td>
+                  <td>Off</td>
+                  <td class="num">4 (1 row)</td>
+                  <td><span class="pass-pill">None</span></td>
+                  <td>Visible</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Install & Rollback -->
+      <section class="section container" id="install" aria-labelledby="install-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Windows PowerShell 5.1</p>
+            <h2 class="section-title" id="install-title">Install in 60 seconds</h2>
+          </div>
+        </div>
+
+        <div class="install-grid">
+          <div class="glass-surface step-card">
+            <span class="step-num">01</span>
+            <h3 class="step-title">Clone the repository</h3>
+            <div class="code-row">
+              <pre><code id="cmd-clone">git clone https://github.com/smukulsaini369090-hub/brave-aura-os.git
+cd brave-aura-os</code></pre>
+              <button type="button" class="btn btn-secondary btn-sm copy-btn" data-copy-target="cmd-clone">Copy</button>
+            </div>
+          </div>
+
+          <div class="glass-surface step-card">
+            <span class="step-num">02</span>
+            <h3 class="step-title">Back up Brave preferences</h3>
+            <div class="code-row">
+              <pre><code id="cmd-backup">powershell -ExecutionPolicy Bypass -File ".\01-brave-native-config\verify-brave-env.ps1" -CreateBackup</code></pre>
+              <button type="button" class="btn btn-secondary btn-sm copy-btn" data-copy-target="cmd-backup">Copy</button>
+            </div>
+          </div>
+
+          <div class="glass-surface step-card">
+            <span class="step-num">03</span>
+            <h3 class="step-title">Load unpacked in Brave</h3>
+            <p class="step-body">
+              Open <code>brave://extensions</code>, turn on <strong>Developer mode</strong>, and click
+              <strong>Load unpacked</strong> for one theme (<code>02-brave-themes\aura-obsidian-dark</code>
+              or <code>aura-porcelain-light</code>) and <code>03-aura-extension</code>.
+            </p>
+          </div>
+
+          <div class="glass-surface step-card">
+            <span class="step-num">04</span>
+            <h3 class="step-title">1-command rollback anytime</h3>
+            <div class="code-row">
+              <pre><code id="cmd-rollback">.\01-brave-native-config\rollback-brave-aura.ps1</code></pre>
+              <button type="button" class="btn btn-secondary btn-sm copy-btn" data-copy-target="cmd-rollback">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="meta-two-col">
+          <div class="glass-surface info-card">
+            <h3>Keyboard Shortcuts</h3>
+            <dl class="shortcut-dl">
+              <div><dt><kbd class="kbd">Ctrl+K</kbd> / <kbd class="kbd">/</kbd></dt><dd>Toggle Spotlight on New Tab</dd></div>
+              <div><dt><kbd class="kbd">Alt+S</kbd></dt><dd>Toggle Glass Side Panel</dd></div>
+              <div><dt><kbd class="kbd">Alt+Shift+Space</kbd></dt><dd>Cross-page Shadow-DOM Spotlight</dd></div>
+              <div><dt><kbd class="kbd">Esc</kbd></dt><dd>Close modal, picker, or cancel rename</dd></div>
+            </dl>
+          </div>
+
+          <div class="glass-surface info-card">
+            <h3>Minimal MV3 Permissions</h3>
+            <dl class="shortcut-dl">
+              <div><dt><code>tabs</code>, <code>tabGroups</code></dt><dd>Sync, rename, recolor, and group tabs</dd></div>
+              <div><dt><code>sidePanel</code></dt><dd>Open and toggle the vertical tab rail</dd></div>
+              <div><dt><code>bookmarks</code>, <code>topSites</code></dt><dd>Search bookmarks &amp; mirror shortcuts</dd></div>
+              <div><dt><code>storage</code>, <code>favicon</code></dt><dd>Local preferences &amp; cached icons</dd></div>
+              <div><dt><code>history</code> (opt-in)</dt><dd>Requested only when toggled on</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer container">
+      <div class="footer-inner glass-subtle">
+        <span class="footer-brand">Brave AuraOS · MIT License · No analytics, no cookies, no external CDNs.</span>
+        <div class="footer-links">
+          <a href="https://github.com/smukulsaini369090-hub/brave-aura-os" target="_blank" rel="noopener noreferrer">Source</a>
+          <a href="https://github.com/smukulsaini369090-hub/brave-aura-os/releases/tag/v3.3.0" target="_blank" rel="noopener noreferrer">Release v3.3.0</a>
+          <a href="https://github.com/smukulsaini369090-hub/brave-aura-os/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Architecture</a>
+          <a href="https://github.com/smukulsaini369090-hub/brave-aura-os/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
