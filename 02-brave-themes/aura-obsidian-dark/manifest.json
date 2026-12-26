@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "AuraOS Obsidian Dark",
+  "version": "2.0.0",
+  "description": "macOS Obsidian textured graphite-slate frame and elevated toolbar calibrated for all 9 native Brave Tab Group colors.",
+  "theme": {
+    "images": {
+      "theme_frame": "images/theme_frame.png",
+      "theme_toolbar": "images/theme_toolbar.png",
+      "theme_ntp_background": "images/theme_ntp_background.png"
+    },
+    "colors": {
+      "frame": [18, 20, 25],
+      "frame_inactive": [15, 17, 21],
+      "frame_incognito": [21, 22, 29],
+      "frame_incognito_inactive": [16, 17, 23],
+      "toolbar": [29, 32, 40],
+      "tab_text": [235, 239, 246],
+      "tab_background_text": [174, 181, 194],
+      "tab_background_text_inactive": [134, 141, 155],
+      "tab_background_text_incognito": [174, 181, 194],
+      "bookmark_text": [205, 211, 222],
+      "toolbar_button_icon": [212, 218, 229],
+      "toolbar_text": [235, 239, 246],
+      "toolbar_top_separator": [46, 50, 60],
+      "toolbar_bottom_separator": [42, 46, 56],
+      "toolbar_vertical_separator": [50, 55, 66],
+      "status_bubble": [28, 31, 38],
+      "omnibox_background": [20, 22, 28],
+      "omnibox_text": [235, 239, 246],
+      "button_background": [42, 46, 57],
+      "ntp_background": [18, 20, 25],
+      "ntp_text": [235, 239, 246],
+      "ntp_link": [108, 180, 255],
+      "ntp_header": [18, 20, 25]
+    },
+    "tints": {
+      "buttons": [-1.0, -1.0, -1.0],
+      "frame": [-1.0, -1.0, -1.0],
+      "frame_inactive": [-1.0, -1.0, 0.44],
+      "frame_incognito": [-1.0, -1.0, -1.0],
+      "frame_incognito_inactive": [-1.0, -1.0, 0.44],
+      "background_tab": [-1.0, -1.0, 0.38]
+    },
+    "properties": {
+      "ntp_background_alignment": "center",
+      "ntp_background_repeat": "repeat"
+    }
+  }
+}

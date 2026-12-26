@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-resolved-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>AuraOS Side Panel</title>
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/motion.css" />
+    <link rel="stylesheet" href="styles/components.css" />
+    <link rel="stylesheet" href="styles/sidepanel.css" />
+  </head>
+  <body class="sidepanel-body">
+    <header class="sp-header">
+      <div class="sp-brand">
+        <span id="sp-brand-icon" aria-hidden="true"></span>
+        <h1 class="sp-title">AuraOS Tabs</h1>
+      </div>
+      <div class="sp-header-actions">
+        <span class="count-badge" id="sp-total-badge">0</span>
+        <button class="btn btn-ghost btn-icon" id="sp-close-btn" type="button" aria-label="Close Side Panel">
+          <span id="sp-close-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="sp-search-wrap">
+      <span id="sp-search-icon" aria-hidden="true"></span>
+      <label class="sr-only" for="sp-filter-input">Filter tabs and Tab Groups</label>
+      <input
+        id="sp-filter-input"
+        class="sp-search-input"
+        type="search"
+        placeholder="Filter tabs or groups..."
+        autocomplete="off"
+        spellcheck="false"
+      />
+    </div>
+
+    <div class="sp-actions-row">
+      <button class="btn btn-primary btn-sm" id="sp-new-group-btn" type="button">
+        Group Current Tab
+      </button>
+      <button class="btn btn-secondary btn-sm" id="sp-collapse-all-btn" type="button">
+        Collapse All
+      </button>
+    </div>
+
+    <main class="sp-scroll" id="sp-content"></main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+      <span id="toast-message"></span>
+      <button class="btn btn-secondary btn-sm" id="toast-undo-btn" type="button" hidden>Undo</button>
+    </div>
+
+    <script type="module" src="scripts/sidepanel.js"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "brave-aura-os-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright Visual, Overflow, CLS, Contrast & Tab Group QA Suite for Brave Aura-OS",
+  "scripts": {
+    "test:qa": "playwright test",
+    "test:qa:headed": "playwright test --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "AuraOS Porcelain Light",
+  "version": "2.0.0",
+  "description": "Apple Porcelain textured neutral frame and crisp elevated toolbar calibrated for all 9 native Brave Tab Group colors.",
+  "theme": {
+    "images": {
+      "theme_frame": "images/theme_frame.png",
+      "theme_toolbar": "images/theme_toolbar.png",
+      "theme_ntp_background": "images/theme_ntp_background.png"
+    },
+    "colors": {
+      "frame": [232, 235, 240],
+      "frame_inactive": [240, 242, 246],
+      "frame_incognito": [42, 45, 56],
+      "frame_incognito_inactive": [34, 37, 46],
+      "toolbar": [250, 251, 253],
+      "tab_text": [24, 27, 34],
+      "tab_background_text": [82, 89, 102],
+      "tab_background_text_inactive": [112, 119, 132],
+      "tab_background_text_incognito": [196, 202, 214],
+      "bookmark_text": [56, 62, 74],
+      "toolbar_button_icon": [46, 52, 63],
+      "toolbar_text": [24, 27, 34],
+      "toolbar_top_separator": [216, 220, 228],
+      "toolbar_bottom_separator": [224, 228, 236],
+      "toolbar_vertical_separator": [212, 217, 226],
+      "status_bubble": [246, 248, 251],
+      "omnibox_background": [239, 242, 246],
+      "omnibox_text": [24, 27, 34],
+      "button_background": [224, 228, 235],
+      "ntp_background": [246, 247, 250],
+      "ntp_text": [24, 27, 34],
+      "ntp_link": [24, 104, 219],
+      "ntp_header": [232, 235, 240]
+    },
+    "tints": {
+      "buttons": [-1.0, -1.0, -1.0],
+      "frame": [-1.0, -1.0, -1.0],
+      "frame_inactive": [-1.0, -1.0, 0.56],
+      "frame_incognito": [-1.0, -1.0, -1.0],
+      "frame_incognito_inactive": [-1.0, -1.0, 0.44],
+      "background_tab": [-1.0, -1.0, 0.54]
+    },
+    "properties": {
+      "ntp_background_alignment": "center",
+      "ntp_background_repeat": "repeat"
+    }
+  }
+}

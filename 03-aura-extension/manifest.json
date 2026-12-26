@@ -1,0 +1,68 @@
+{
+  "manifest_version": 3,
+  "name": "AuraOS for Brave",
+  "version": "3.3.0",
+  "description": "macOS HIG x iOS Liquid Glass x HarmonyOS workstation for Brave. Protects and upgrades native Tab Groups, Side Panel, and Spotlight.",
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "sidePanel",
+    "bookmarks",
+    "topSites",
+    "storage",
+    "favicon"
+  ],
+  "optional_permissions": [
+    "history"
+  ],
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Open AuraOS Side Panel",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "commands": {
+    "toggle-sidepanel": {
+      "suggested_key": {
+        "default": "Alt+S"
+      },
+      "description": "Open AuraOS Glass Side Panel"
+    },
+    "open-spotlight": {
+      "suggested_key": {
+        "default": "Alt+Shift+Space"
+      },
+      "description": "Open AuraOS Spotlight over current page (use Alt+Shift+Space on Windows 11)"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["scripts/spotlight-content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

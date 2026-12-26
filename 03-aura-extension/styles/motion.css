@@ -1,0 +1,122 @@
+/* =====================================================================
+   AuraOS Motion System (120Hz / 144Hz GPU-Composited Only)
+   Strictly animates transform, opacity, and clip-path.
+   ===================================================================== */
+
+@keyframes aura-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes aura-sheet-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes aura-toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(-50%, -12px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+}
+
+@keyframes aura-shimmer {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+@keyframes aura-popover-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.enter-stagger-1 {
+  animation: aura-fade-up var(--dur-overlay-in) var(--ease-out-expo) both;
+}
+
+.enter-stagger-2 {
+  animation: aura-fade-up var(--dur-overlay-in) var(--ease-out-expo) 45ms both;
+}
+
+.enter-stagger-3 {
+  animation: aura-fade-up var(--dur-overlay-in) var(--ease-out-expo) 90ms both;
+}
+
+.enter-stagger-4 {
+  animation: aura-fade-up var(--dur-overlay-in) var(--ease-out-expo) 130ms both;
+}
+
+.skeleton-bar {
+  position: relative;
+  overflow: hidden;
+  background: var(--s-wash);
+  border-radius: var(--radius-control);
+}
+
+.skeleton-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--s-wash-strong) 50%,
+    transparent 100%
+  );
+  animation: aura-shimmer 1.15s var(--ease-in-out-fluid) infinite;
+}
+
+/* Reduced Motion Accessibility Mandate */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 120ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 100ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .enter-stagger-1,
+  .enter-stagger-2,
+  .enter-stagger-3,
+  .enter-stagger-4 {
+    animation-name: aura-reduced-fade !important;
+  }
+
+  @keyframes aura-reduced-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .skeleton-bar::after {
+    animation: none;
+    opacity: 0.45;
+  }
+}

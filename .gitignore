@@ -1,0 +1,28 @@
+# Brave-generated theme cache binaries
+Cached Theme.pak
+*.pak
+
+# Dependencies and test outputs
+node_modules/
+playwright-report/
+test-results/
+edge-prof/
+
+# Environment files, credentials, and local databases
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.db
+*.sqlite
+*.sqlite3
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+*.tmp
+.vscode/
+.idea/

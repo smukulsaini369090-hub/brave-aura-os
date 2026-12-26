@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en" data-resolved-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>New Tab · AuraOS</title>
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/motion.css" />
+    <link rel="stylesheet" href="styles/components.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to workspace</a>
+    <canvas class="wallpaper-canvas" id="wallpaper-canvas" aria-hidden="true"></canvas>
+    <img class="wallpaper-image" id="wallpaper-image" alt="" hidden />
+    <div class="wallpaper-scrim" id="wallpaper-scrim" aria-hidden="true"></div>
+    <div class="wallpaper-noise" aria-hidden="true"></div>
+
+    <main class="workspace" id="main-content" tabindex="-1">
+      <header class="topbar enter-stagger-1">
+        <div class="status-pills">
+          <span class="stat-pill" id="stat-tabs-pill">
+            <strong id="stat-tabs-count">–</strong> open tabs
+          </span>
+          <span class="stat-pill" id="stat-groups-pill">
+            <strong id="stat-groups-count">–</strong> Tab Groups
+          </span>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="segmented" id="theme-segmented" role="group" aria-label="Appearance mode">
+            <span class="segmented-thumb" id="theme-thumb" aria-hidden="true"></span>
+            <button class="segmented-btn" type="button" data-theme="system" aria-pressed="true">System</button>
+            <button class="segmented-btn" type="button" data-theme="dark" aria-pressed="false">Dark</button>
+            <button class="segmented-btn" type="button" data-theme="light" aria-pressed="false">Light</button>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="open-sidepanel-btn" type="button">
+            <span>Side Panel</span>
+            <kbd class="kbd">Alt+S</kbd>
+          </button>
+        </div>
+      </header>
+
+      <div class="bookmark-strip enter-stagger-1" id="bookmark-strip" aria-label="Bookmarks bar" hidden></div>
+
+      <section class="hero enter-stagger-2" aria-label="Clock and greeting">
+        <div class="hero-meta">
+          <p class="hero-date" id="hero-date"></p>
+          <button class="focus-pill" id="hero-focus-pill" type="button" aria-label="Toggle focus timer">
+            <span id="hero-focus-text">25:00 Focus</span>
+          </button>
+        </div>
+        <h1 class="hero-clock" id="hero-clock">00:00</h1>
+        <p class="hero-greeting" id="hero-greeting"></p>
+      </section>
+
+      <section class="omnibar-wrap enter-stagger-2" aria-label="Spotlight launcher and web search">
+        <form class="omnibar-shell" id="omnibar-form" role="search" autocomplete="off">
+          <span id="omnibar-leading-icon" aria-hidden="true"></span>
+          <label class="sr-only" for="omnibar-input">Search web, tabs, Tab Groups, bookmarks, or history</label>
+          <input
+            id="omnibar-input"
+            class="omnibar-input"
+            type="search"
+            placeholder="Search the web or press Ctrl+K for Spotlight..."
+            spellcheck="false"
+            enterkeyhint="search"
+          />
+          <button class="btn btn-ghost btn-sm" id="open-spotlight-btn" type="button" aria-label="Open Spotlight command palette">
+            <kbd class="kbd">Ctrl+K</kbd>
+          </button>
+        </form>
+        <div class="engine-strip" id="engine-strip" role="group" aria-label="Web search engine"></div>
+      </section>
+
+      <section class="shortcuts-section enter-stagger-2" aria-label="Top sites and app icons">
+        <ul class="shortcuts-rail" id="shortcuts-rail"></ul>
+      </section>
+
+      <section class="section-block enter-stagger-3" aria-label="Native Tab Groups">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 class="section-title">Tab Groups</h2>
+            <span class="count-badge" id="groups-count-badge">–</span>
+          </div>
+          <div class="topbar-actions">
+            <button class="btn btn-ghost btn-sm" id="toggle-utilities-btn" type="button" aria-pressed="false">
+              Utilities
+            </button>
+            <button class="btn btn-primary btn-sm" id="create-group-btn" type="button">
+              Create Tab Group
+            </button>
+          </div>
+        </div>
+
+        <div class="groups-grid" id="groups-grid"></div>
+      </section>
+
+      <section class="bento-grid enter-stagger-4" id="bento-utilities" aria-label="Workspace utilities" hidden>
+        <article class="glass-surface glass-spotlight bento-card">
+          <h3 id="notes-heading">Quick Notes</h3>
+          <label class="sr-only" for="quick-notes-input">Quick Notes</label>
+          <textarea
+            id="quick-notes-input"
+            class="notes-textarea"
+            placeholder="Capture a thought or task. Saved locally."
+          ></textarea>
+        </article>
+
+        <article class="glass-surface glass-spotlight bento-card">
+          <h3 id="pomo-heading">Focus Timer</h3>
+          <div class="pomo-display" id="pomo-display">25:00</div>
+          <div class="pomo-actions">
+            <button class="btn btn-primary btn-sm" id="pomo-toggle-btn" type="button">Start Focus</button>
+            <button class="btn btn-secondary btn-sm" id="pomo-reset-btn" type="button">Reset</button>
+          </div>
+        </article>
+
+        <article class="glass-surface glass-spotlight bento-card">
+          <h3 id="telemetry-heading">Workspace Telemetry</h3>
+          <div>
+            <div class="metric-row">
+              <span class="metric-label">Open tabs</span>
+              <span class="metric-value" id="metric-open-tabs">0</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-label">Active Tab Groups</span>
+              <span class="metric-value" id="metric-group-count">0</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-label">Pinned tabs</span>
+              <span class="metric-value" id="metric-pinned-tabs">0</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-label">Audible tabs</span>
+              <span class="metric-value" id="metric-audible-tabs">0</span>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <nav class="dock-anchor" aria-label="Floating dock">
+      <div class="dock-capsule" id="dock-capsule"></div>
+    </nav>
+
+    <!-- Spotlight Modal -->
+    <div class="spotlight-backdrop" id="spotlight-backdrop" hidden>
+      <div
+        class="spotlight-sheet"
+        id="spotlight-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Spotlight search"
+      >
+        <div class="spotlight-input-row">
+          <span id="spotlight-search-icon" aria-hidden="true"></span>
+          <input
+            id="spotlight-input"
+            class="omnibar-input"
+            type="search"
+            placeholder="Search Tab Groups, open tabs, bookmarks, history, or web..."
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Spotlight query"
+          />
+          <button class="btn btn-ghost btn-sm" id="spotlight-close-btn" type="button" aria-label="Close Spotlight">
+            <kbd class="kbd">Esc</kbd>
+          </button>
+        </div>
+        <div class="spotlight-results" id="spotlight-results" role="listbox" aria-label="Spotlight results"></div>
+        <div class="spotlight-footer">
+          <span id="spotlight-count" aria-live="polite">0 results</span>
+          <span>Arrow keys to move · Enter to open</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-backdrop" id="settings-backdrop" hidden>
+      <div
+        class="modal-sheet"
+        id="settings-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settings-title"
+      >
+        <div class="modal-header">
+          <h2 id="settings-title">AuraOS Settings</h2>
+          <button class="btn btn-ghost btn-icon" type="button" id="settings-close-btn" aria-label="Close settings">
+            <span id="settings-close-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="field-group">
+            <span class="field-label">Wallpaper</span>
+            <div class="wallpaper-grid" id="wallpaper-grid"></div>
+            <div class="topbar-actions">
+              <label class="btn btn-secondary btn-sm" for="wallpaper-file-input">Upload Local Image</label>
+              <input id="wallpaper-file-input" type="file" accept="image/*" class="sr-only" />
+              <button class="btn btn-ghost btn-sm" type="button" id="wallpaper-clear-btn">Reset Wallpaper</button>
+            </div>
+            <p class="form-error" id="wallpaper-error" role="alert" hidden></p>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-label-wrap">
+              <span class="toggle-title">Sync Brave Top Sites</span>
+              <span class="toggle-sub">Mirror your real Brave New Tab icons with cached full-color favicons</span>
+            </div>
+            <button class="aura-switch" type="button" role="switch" id="sw-topsites" aria-checked="true" aria-label="Toggle Brave Top Sites sync">
+              <span class="aura-switch-knob" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-label-wrap">
+              <span class="toggle-title">Show Bookmarks Strip</span>
+              <span class="toggle-sub">Show your Brave Bookmarks Bar items inside AuraOS New Tab</span>
+            </div>
+            <button class="aura-switch" type="button" role="switch" id="sw-bookmark-strip" aria-checked="false" aria-label="Toggle Bookmarks Strip">
+              <span class="aura-switch-knob" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-label-wrap">
+              <span class="toggle-title">24-hour clock</span>
+              <span class="toggle-sub">Use 24-hour format on the hero display</span>
+            </div>
+            <button class="aura-switch" type="button" role="switch" id="sw-clock24h" aria-checked="false" aria-label="Toggle 24-hour clock">
+              <span class="aura-switch-knob" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-label-wrap">
+              <span class="toggle-title">Auto-hide dock</span>
+              <span class="toggle-sub">Tuck the bottom dock until pointer hover</span>
+            </div>
+            <button class="aura-switch" type="button" role="switch" id="sw-dock-autohide" aria-checked="false" aria-label="Toggle dock auto-hide">
+              <span class="aura-switch-knob" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-label-wrap">
+              <span class="toggle-title">Show Bento utilities</span>
+              <span class="toggle-sub">Display Quick Notes, Focus Timer, and tab metrics</span>
+            </div>
+            <button class="aura-switch" type="button" role="switch" id="sw-utilities" aria-checked="false" aria-label="Toggle Bento utilities">
+              <span class="aura-switch-knob" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-label-wrap">
+              <span class="toggle-title">Cross-page Spotlight</span>
+              <span class="toggle-sub">Alt+Shift+Space or Alt+Space on websites</span>
+            </div>
+            <button class="aura-switch" type="button" role="switch" id="sw-spotlight" aria-checked="true" aria-label="Toggle cross-page Spotlight">
+              <span class="aura-switch-knob" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-label-wrap">
+              <span class="toggle-title">Spotlight History Search (Optional)</span>
+              <span class="toggle-sub">Requests local history permission only when enabled</span>
+            </div>
+            <button class="aura-switch" type="button" role="switch" id="sw-history-perm" aria-checked="false" aria-label="Enable optional history search in Spotlight">
+              <span class="aura-switch-knob" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="disabled-domains-input">Spotlight excluded domains (comma separated)</label>
+            <input id="disabled-domains-input" class="text-input" type="text" placeholder="docs.google.com, figma.com" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="scrollbar-domains-input">Thin overlay scrollbars opt-in domains (comma separated)</label>
+            <input id="scrollbar-domains-input" class="text-input" type="text" placeholder="github.com, developer.mozilla.org" />
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Dock Shortcuts</span>
+            <p class="toggle-sub">Right-click any Dock icon to edit or remove it, or click + directly on the Dock to add a shortcut.</p>
+            <div class="topbar-actions">
+              <button class="btn btn-secondary btn-sm" type="button" id="reset-pins-btn">Restore Default Pins</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dock Shortcut Modal (Right-Click Edit / Add) -->
+    <div class="modal-backdrop" id="dock-modal-backdrop" hidden>
+      <div
+        class="modal-sheet"
+        id="dock-modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="dock-modal-title"
+      >
+        <div class="modal-header">
+          <h2 id="dock-modal-title">Add Dock Shortcut</h2>
+          <button class="btn btn-ghost btn-icon" type="button" id="dock-modal-close-btn" aria-label="Close dock shortcut dialog">
+            <span id="dock-modal-close-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <form id="dock-modal-form" class="modal-body" novalidate>
+          <div class="field-group">
+            <label class="field-label" for="dock-modal-name">Shortcut name</label>
+            <input id="dock-modal-name" class="text-input" type="text" maxlength="24" placeholder="GitHub" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="dock-modal-url">Website URL</label>
+            <input id="dock-modal-url" class="text-input" type="text" inputmode="url" placeholder="https://github.com" required />
+          </div>
+          <p class="form-error" id="dock-modal-error" role="alert" hidden></p>
+          <div class="topbar-actions">
+            <button class="btn btn-destructive-solid btn-sm" type="button" id="dock-modal-delete-btn" hidden>Remove Shortcut</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="dock-modal-cancel-btn">Cancel</button>
+            <button class="btn btn-primary btn-sm" type="submit">Save Shortcut</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Non-Blocking Toast with Optional Undo -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+      <span id="toast-message"></span>
+      <button class="btn btn-secondary btn-sm" id="toast-undo-btn" type="button" hidden>Undo</button>
+    </div>
+
+    <script type="module" src="scripts/newtab.js"></script>
+  </body>
+</html>

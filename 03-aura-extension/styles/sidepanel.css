@@ -1,0 +1,228 @@
+/* =====================================================================
+   AuraOS Side Panel — HarmonyOS Glass Vertical Workspace
+   Optimized for 320px - 420px Brave Side Panel & 390px mobile audit.
+   Zero raw hex/rgb values; 100% tokens.css variables.
+   ===================================================================== */
+
+.sidepanel-body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--space-12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  background: var(--s-bg-canvas);
+}
+
+.sp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.sp-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.sp-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.sp-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--s-text-primary);
+}
+
+.sp-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 40px;
+  padding: 0 var(--space-12);
+  border-radius: var(--radius-control);
+  background: var(--s-glass-subtle);
+  border: 1px solid var(--s-border-hairline);
+  box-shadow: inset 0 1px 0 var(--s-rim-highlight);
+}
+
+.sp-search-wrap:focus-within {
+  border-color: var(--s-accent);
+}
+
+.sp-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--s-text-primary);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.sp-search-input::placeholder {
+  color: var(--s-text-muted);
+}
+
+.sp-actions-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.sp-actions-row .btn {
+  flex: 1 1 auto;
+}
+
+.sp-scroll {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding-bottom: var(--space-24);
+}
+
+.sp-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.sp-section-label {
+  margin: 0;
+  padding: 0 var(--space-4);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--s-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+
+.sp-pinned-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: var(--space-8);
+}
+
+.sp-pin-tile {
+  height: 44px;
+  border-radius: var(--radius-dock-icon);
+  border: 1px solid var(--s-border-hairline);
+  background: var(--s-glass-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--s-text-primary);
+  transition: transform var(--dur-micro-in) var(--ease-out-expo), border-color var(--dur-micro-in) var(--ease-out-expo);
+}
+
+.sp-pin-tile:hover {
+  border-color: var(--s-accent);
+}
+
+.sp-pin-tile.is-active {
+  border-color: var(--s-accent);
+  background: var(--s-accent-soft);
+}
+
+.sp-group {
+  padding: var(--space-8);
+  border-radius: var(--radius-card-outer);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.sp-group.is-drop-target {
+  border-color: var(--s-accent);
+  background: var(--s-accent-soft);
+}
+
+.sp-tab-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sp-tab-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8);
+  border-radius: var(--radius-card-inner);
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  color: var(--s-text-primary);
+  transition: background-color var(--dur-micro-in) var(--ease-out-expo), border-color var(--dur-micro-in) var(--ease-out-expo);
+}
+
+.sp-tab-item:hover {
+  background: var(--s-wash);
+}
+
+.sp-tab-item.is-active {
+  background: var(--s-accent-soft);
+  border-color: var(--s-focus-ring);
+}
+
+.sp-tab-item.is-dragging {
+  opacity: 0.45;
+}
+
+.sp-tab-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.sp-tab-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity var(--dur-micro-in) var(--ease-out-expo);
+}
+
+.sp-tab-item:hover .sp-tab-actions,
+.sp-tab-item:focus-within .sp-tab-actions,
+.sp-tab-item.is-audible .sp-tab-actions {
+  opacity: 1;
+}
+
+.sp-ungroup-zone {
+  padding: var(--space-8);
+  border-radius: var(--radius-card-outer);
+  border: 1px dashed var(--s-border-hairline);
+}
+
+.sp-ungroup-zone.is-drop-target {
+  border-color: var(--s-accent);
+  background: var(--s-accent-soft);
+}
