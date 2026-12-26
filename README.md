@@ -2,6 +2,10 @@
 
 A lightweight, offline-first visual and workflow suite for **Brave Desktop (Chromium) on Windows 11**, inspired by macOS HIG, iOS Liquid Glass, and HarmonyOS motion physics. Built with **zero external dependencies**, **zero build steps**, and **100% preservation of Brave's native Tab Groups**.
 
+- **Live Website (Vercel):** https://brave-aura-os.vercel.app/
+- **GitHub Pages Mirror:** https://smukulsaini369090-hub.github.io/brave-aura-os/
+- **Latest Release:** https://github.com/smukulsaini369090-hub/brave-aura-os/releases/tag/v3.3.0
+
 ![Brave AuraOS Obsidian Dark New Tab](docs/screenshots/newtab-dark.png)
 
 | Porcelain Light New Tab | Glass Side Panel (`390×844`) |
