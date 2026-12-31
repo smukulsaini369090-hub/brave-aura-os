@@ -1,0 +1,39 @@
+# Brave AuraOS
+
+> Zero-dependency macOS HIG x iOS Liquid Glass x HarmonyOS desktop workspace suite (`v3.3.0`) for Brave Browser on Windows 11, paired with a Vercel & GitHub Pages showcase (`https://brave-aura-os.vercel.app/`). Replaces Brave's New Tab (`newtab.html`), adds a vertical Tab Groups Side Panel (`Alt+S`), and injects an isolated `ShadowRoot` Spotlight omnibar (`Ctrl+K` / `Alt+Shift+Space`) while keeping 100% of Brave's native Tab Groups intact.
+
+## Core Architecture & Logic
+- **4-Layer Browser Transformation (`01..04`):**
+  1. `01-brave-native-config/`: Non-destructive Brave flag notes + read-only inspect & backup PowerShell script.
+  2. `02-brave-themes/`: Native Chromium unpacked themes (`midnight-glass`, `soft-daylight`) using native frame/toolbar tokens.
+  3. `03-aura-extension/`: Manifest V3 extension (`script-src 'self'; object-src 'self'`) with 0 external CDNs, 0 remote fonts, and 0 telemetry, styled via 3-tier OKLCH color tokens and spring curves.
+  4. `04-windows11-companion/`: Optional Windows 11 Mica/Acrylic Windhawk companion & thin-scrollbar CSS presets.
+- **MV3 Extension Runtime (`03-aura-extension/`):** `background.js` handles Side Panel toggling and native Chrome `tabGroups`/`tabs` events; `newtab.js` renders a fluid `100dvh` Liquid Glass Command Center (`Tab Groups` grid preserving all 9 native Chromium group colors, multi-engine search, Shortcuts Rail, Obsidian Notes & Pomodoro drawer, auto-hiding Dock); `spotlight-content.js` mounts an isolated `closed` `ShadowRoot` Spotlight HUD over live webpages with XSS-safe DOM creation (`textContent` / `createElementNS`, never raw HTML interpolation).
+- **Showcase Site (`site/`) & Playwright QA (`tests/`):** Zero-dependency static showcase deployed to Vercel (`vercel.json`) and GitHub Pages (`.github/workflows/`), verified with Playwright headless audits (`tests/qa-audit.spec.js`).
+
+## Key Files Index
+- [ARCHITECTURE.md](ARCHITECTURE.md): System design, Manifest V3 permission justification table, storage schemas, and security invariants.
+- [03-aura-extension/manifest.json](03-aura-extension/manifest.json): Manifest V3 definition (`permissions`: `tabs`, `tabGroups`, `sidePanel`, `bookmarks`, `topSites`, `storage`, `favicon`; optional `history`).
+- [03-aura-extension/background.js](03-aura-extension/background.js): Service worker managing `sidePanel`, commands (`Alt+S`, `Alt+Shift+Space`), and extension messaging.
+- [03-aura-extension/newtab.html](03-aura-extension/newtab.html): Liquid Glass New Tab workspace shell (`100dvh` auto-fit layout).
+- [03-aura-extension/sidepanel.html](03-aura-extension/sidepanel.html): HarmonyOS Glass vertical Tab Groups Side Panel (`sidepanel.js`).
+- [03-aura-extension/scripts/newtab.js](03-aura-extension/scripts/newtab.js): Command Center controller (Tab Group CRUD, 9 Chromium colors, search, Shortcuts Rail, Dock, IndexedDB custom wallpapers).
+- [03-aura-extension/scripts/spotlight-content.js](03-aura-extension/scripts/spotlight-content.js): Cross-page `ShadowRoot` (`mode: "closed"`) Spotlight launcher respecting per-domain disable toggles.
+- [03-aura-extension/styles/tokens.css](03-aura-extension/styles/tokens.css): 3-tier OKLCH design tokens for Light, Dark, and High-Contrast glass surfaces.
+- [site/index.html](site/index.html): Public landing page showcasing screenshots (`site/assets/`), installation guide, and architecture overview (`https://brave-aura-os.vercel.app/`).
+
+## Exact Setup & Execution Commands
+```powershell
+# Windows (PowerShell — clone, run Playwright QA audit, load unpacked extension in Brave)
+git clone https://github.com/smukulsaini369090-hub/brave-aura-os.git
+Set-Location brave-aura-os
+npm test
+# In Brave Browser: open brave://extensions -> Enable Developer mode -> Load unpacked -> select .\03-aura-extension\
+```
+
+```bash
+# macOS / Linux (Bash / Zsh — preview showcase site locally)
+git clone https://github.com/smukulsaini369090-hub/brave-aura-os.git
+cd brave-aura-os
+npx --yes serve site -p 3000
+```
